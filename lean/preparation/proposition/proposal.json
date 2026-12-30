@@ -1,0 +1,135 @@
+{
+  "clauses": [
+    {
+      "excerpt": "n nodes",
+      "id": "order",
+      "lean_fragment": "SimpleGraph (Fin n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "rooted trees",
+      "id": "tree",
+      "lean_fragment": "G.IsTree",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "unlabeled rooted trees",
+      "id": "root",
+      "lean_fragment": "∃ e : G ≃g x.1, e r = x.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "at a given distance from the root",
+      "id": "level",
+      "lean_fragment": "G.dist r v = i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "excluding the root level",
+      "id": "positive",
+      "lean_fragment": "0 < i → 0 < j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "level sizes",
+      "id": "occupied",
+      "lean_fragment": "(mcKoneLevel G r i).Nonempty → (mcKoneLevel G r j).Nonempty",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "level sizes are equal",
+      "id": "equal",
+      "lean_fragment": "(mcKoneLevel G r i).ncard = (mcKoneLevel G r j).ncard",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Number of unlabeled rooted trees",
+      "id": "classes",
+      "lean_fragment": "(mcKoneClasses n).ncard",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "more than once",
+      "id": "indices",
+      "lean_fragment": "1 ≤ m ∧ m < n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "more than once",
+      "id": "repeat",
+      "lean_fragment": "mcKoneCount m = mcKoneCount n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "greater than 2",
+      "id": "large",
+      "lean_fragment": "2 < mcKoneCount m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7348aa08700385c1101ca299a299d8af5561df2b",
+  "reading": {
+    "en": {
+      "contribution": "One pair of sizes would settle existence. Ruling out all such pairs would mean that every count above two determines the size whenever it occurs.",
+      "credit": "Robert P. P. McKone asked about repetitions in revision eighteen. Sean A. Irvine edited the wording in revision twenty three to specify values greater than two.",
+      "motivation": "The counts one and two already recur. Could two different numbers of vertices ever give the same larger count?",
+      "statement": "For $n\\ge1$, let $a(n)$ count rooted trees on $n$ vertices up to isomorphism preserving the root. Count a tree only if all its nonempty levels at positive distances from the root have equal size. The size of level $i$ counts every vertex at distance $i$, including leaves.\n\nAre there positive integers $m<n$ for which $a(m)=a(n)>2$?",
+      "title": "Can a count above two recur for rooted trees with equally large nonroot levels?"
+    },
+    "zh": {
+      "contribution": "一对符合条件的顶点数就能给出肯定答案。若能排除所有这样的数对，则每个出现过的大于二的计数都能唯一确定顶点数。",
+      "credit": "Robert P. P. McKone 在第十八版提出重复计数问题。Sean A. Irvine 在第二十三版将措辞改为明确询问大于二的值。",
+      "motivation": "一和二都已重复出现。两个不同的顶点数会不会也给出同一个更大的计数？",
+      "statement": "对 $n\\ge1$，用 $a(n)$ 表示满足下列条件的有根树数目。树有 $n$ 个顶点，按保持根的同构计数。顶点到根的距离为 $i$ 时，它属于第 $i$ 层。所有非空的正距离层都必须有相同的顶点数，叶子也要计入。\n\n是否存在正整数 $m<n$，使得 $a(m)=a(n)>2$？",
+      "title": "除根层外各层等大的有根树的计数能否重复取到某个大于二的值"
+    }
+  },
+  "repository": "lean4human/L4H-20261230-184926-2384-McKoneRepeatedLevelTreeCount",
+  "review_scope": {
+    "boundary_cases": "Strict order excludes using the same index twice. Counts of one and two are excluded. There is no upper limit on the indices.",
+    "correspondence": {
+      "conclusion": "Two strictly ordered indices have equal counts strictly greater than two.",
+      "correspondence": "A representative consists of a graph on a finite initial segment and a root. Its class is the entire set of pairs obtained by isomorphisms carrying its root to the new root. Equal classes count once. The ambient set is finite. Distance from the root selects each level and the size comparison ranges over all pairs of occupied positive levels. This includes leaves and ignores the root.",
+      "definitions": "Finite simple trees with a distinguished root, unordered children and vertex counts indexed by positive integers.",
+      "hypotheses": "Trees are finite simple undirected trees with no order on the children. Distance counts edges. Level zero consists of the root and is omitted from the comparison. With fewer than two occupied positive levels the condition holds automatically.",
+      "reviewer": "site-review-dgr3TBfwGsDNePfjOH03Rrlaf_uAjD4vLGujkLf6G-s",
+      "scope": "Strict order excludes using the same index twice. Counts of one and two are excluded. There is no upper limit on the indices.",
+      "source_statement": "For $n\\ge1$, let $a(n)$ count rooted trees on $n$ vertices up to isomorphism preserving the root. Count a tree only if all its nonempty levels at positive distances from the root have equal size. The size of level $i$ counts every vertex at distance $i$, including leaves.\n\nAre there positive integers $m<n$ for which $a(m)=a(n)>2$?"
+    },
+    "dependencies": "Simple graphs, distances, isomorphisms, set cardinality, lists and natural numbers including primality.",
+    "domains": "Finite simple trees with a distinguished root, unordered children and vertex counts indexed by positive integers.",
+    "nonvacuity": "For every positive order a path rooted at an endpoint satisfies the level test. Order three satisfies the prime condition.",
+    "preparer": "site-publication-7348aa08700385c1101ca299a299d8af5561df2b",
+    "reviewer": "site-review-dgr3TBfwGsDNePfjOH03Rrlaf_uAjD4vLGujkLf6G-s",
+    "source_sha256": "cf884c8f4bb43d83f2f6385f858dfba8f2c311b3d923e9faae9f00b064ff9e0d",
+    "target_digest": "778f5a2180646ae4f36da74599ad0c79e217b882e3bb15a13402bc422af7fd9d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Robert P. P. McKone"
+    ],
+    "locator": "Robert P. P. McKone, OEIS A393518, revision twenty nine, lines five through eight, definitions and the question about a repeated count above two.",
+    "path": "README.md",
+    "prior_credit": "Robert P. P. McKone asked about repetitions in revision eighteen. Sean A. Irvine edited the wording in revision twenty three to specify values greater than two.",
+    "revision": "7348aa08700385c1101ca299a299d8af5561df2b",
+    "sha256": "cf884c8f4bb43d83f2f6385f858dfba8f2c311b3d923e9faae9f00b064ff9e0d"
+  },
+  "source_digest": "cf884c8f4bb43d83f2f6385f858dfba8f2c311b3d923e9faae9f00b064ff9e0d",
+  "sources": {
+    "README.md": {
+      "sha256": "cf884c8f4bb43d83f2f6385f858dfba8f2c311b3d923e9faae9f00b064ff9e0d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Acyclic\nimport Mathlib.Combinatorics.SimpleGraph.Metric\nimport Mathlib.Data.Nat.Prime.Defs\nimport Mathlib.Data.Set.Card\n\ndef mcKoneLevel {n : ℕ} (G : SimpleGraph (Fin n)) (r : Fin n) (i : ℕ) :\n    Set (Fin n) := {v | G.dist r v = i}\n\ndef mcKoneEqual {n : ℕ} (G : SimpleGraph (Fin n)) (r : Fin n) : Prop :=\n  ∀ i j : ℕ, 0 < i → 0 < j →\n    (mcKoneLevel G r i).Nonempty → (mcKoneLevel G r j).Nonempty →\n    (mcKoneLevel G r i).ncard = (mcKoneLevel G r j).ncard\n\ndef mcKoneClasses (n : ℕ) : Set (Set (SimpleGraph (Fin n) × Fin n)) :=\n  {s | ∃ (G : SimpleGraph (Fin n)) (r : Fin n), G.IsTree ∧ mcKoneEqual G r ∧\n    s = {x | ∃ e : G ≃g x.1, e r = x.2}}\n\nnoncomputable def mcKoneCount (n : ℕ) : ℕ := (mcKoneClasses n).ncard\n\ndef wishpool_target_prop : Prop :=\n  ∃ m n : ℕ, 1 ≤ m ∧ m < n ∧ 2 < mcKoneCount m ∧ mcKoneCount m = mcKoneCount n\n",
+    "state": "preparing",
+    "target_digest": "778f5a2180646ae4f36da74599ad0c79e217b882e3bb15a13402bc422af7fd9d"
+  },
+  "target_id": "proposition"
+}
