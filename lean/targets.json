@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261230-184926-2384-McKoneRepeatedLevelTreeCount",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "778f5a2180646ae4f36da74599ad0c79e217b882e3bb15a13402bc422af7fd9d",
+      "source": {
+        "revision": "7348aa08700385c1101ca299a299d8af5561df2b",
+        "path": "README.md",
+        "sha256": "cf884c8f4bb43d83f2f6385f858dfba8f2c311b3d923e9faae9f00b064ff9e0d",
+        "authors": [
+          "Robert P. P. McKone"
+        ],
+        "locator": "Robert P. P. McKone, OEIS A393518, revision twenty nine, lines five through eight, definitions and the question about a repeated count above two.",
+        "prior_credit": "Robert P. P. McKone asked about repetitions in revision eighteen. Sean A. Irvine edited the wording in revision twenty three to specify values greater than two."
+      },
+      "reading": {
+        "en": {
+          "statement": "For $n\\ge1$, let $a(n)$ count rooted trees on $n$ vertices up to isomorphism preserving the root. Count a tree only if all its nonempty levels at positive distances from the root have equal size. The size of level $i$ counts every vertex at distance $i$, including leaves.\n\nAre there positive integers $m<n$ for which $a(m)=a(n)>2$?",
+          "title": "Can a count above two recur for rooted trees with equally large nonroot levels?",
+          "value": "One pair of sizes would settle existence. Ruling out all such pairs would mean that every count above two determines the size whenever it occurs."
+        },
+        "zh": {
+          "statement": "对 $n\\ge1$，用 $a(n)$ 表示满足下列条件的有根树数目。树有 $n$ 个顶点，按保持根的同构计数。顶点到根的距离为 $i$ 时，它属于第 $i$ 层。所有非空的正距离层都必须有相同的顶点数，叶子也要计入。\n\n是否存在正整数 $m<n$，使得 $a(m)=a(n)>2$？",
+          "title": "除根层外各层等大的有根树的计数能否重复取到某个大于二的值",
+          "value": "一对符合条件的顶点数就能给出肯定答案。若能排除所有这样的数对，则每个出现过的大于二的计数都能唯一确定顶点数。"
+        }
+      }
+    }
+  }
 }
